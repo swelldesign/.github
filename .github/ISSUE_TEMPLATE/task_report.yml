@@ -1,6 +1,8 @@
 name: 課題管理
 description: プロジェクト内の課題管理
 type: task
+priority: medium
+effort: medium
 body:
   - type: dropdown
     id: source
