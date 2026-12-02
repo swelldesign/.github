@@ -1,5 +1,5 @@
 name: 課題管理
-description: プロジェクト内の課題の管理
+description: プロジェクト内の課題管理
 type: task
 body:
   - type: dropdown
