@@ -5,7 +5,7 @@ body:
   - type: dropdown
     id: source
     attributes:
-      label: 起票者
+      label: 発生元
       options:
         - 顧客MTG
         - 顧客指摘
@@ -14,14 +14,6 @@ body:
         - その他
     validations:
       required: true
-
-  - type: input
-    id: version
-    attributes:
-      label: 発生バージョン
-      placeholder: 例）v1.2.0
-    validations:
-      required: false
 
   - type: textarea
     id: issues
