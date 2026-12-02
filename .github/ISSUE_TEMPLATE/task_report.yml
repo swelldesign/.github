@@ -1,120 +1,40 @@
 name: 課題管理
-description: プロジェクトの課題管理
-title: "[Task] "
-labels: ["task"]
-# assignees: ["your-github-id"]   # 担当者を自動で割り当てる場合はコメントを外す
+description: プロジェクト内の課題の管理
+type: task
 body:
   - type: markdown
-    attributes:
-      value: |
-        バグ報告ありがとうございます。再現できる情報があるほど早く対応できます。
-        登録前に、同じ内容のIssueが既にないか検索してください。
-
   - type: textarea
-    id: summary
+    id: issues
     attributes:
-      label: 概要
-      description: 何が起きているかを簡潔に書いてください。
-      placeholder: 例）ログイン後にダッシュボードを開くとエラー画面が表示される
+      label: 課題内容
     validations:
       required: true
-
+      
+  - type: markdown
   - type: textarea
-    id: steps
+    id: actions
     attributes:
-      label: 再現手順
-      description: 不具合を再現するための操作を順番に書いてください。
-      placeholder: |
-        1. ○○画面を開く
-        2. △△ボタンをクリックする
-        3. エラーが表示される
+      label: 対応内容
     validations:
-      required: true
-
-  - type: textarea
-    id: expected
-    attributes:
-      label: 期待する動作
-      description: 本来どうなるべきかを書いてください。
-    validations:
-      required: true
-
-  - type: textarea
-    id: actual
-    attributes:
-      label: 実際の動作
-      description: 実際に何が起きたかを書いてください。スクリーンショットはここに貼り付けられます。
-    validations:
-      required: true
-
-  - type: dropdown
-    id: severity
-    attributes:
-      label: 重要度
-      description: 業務への影響の大きさを選んでください。
-      options:
-        - 致命的（サービス停止・データ損失など）
-        - 高（主要機能が使えない、回避策なし）
-        - 中（回避策はある）
-        - 低（表示崩れ・軽微な不具合）
-    validations:
-      required: true
-
-  - type: dropdown
-    id: frequency
-    attributes:
-      label: 発生頻度
-      options:
-        - 毎回発生する
-        - ときどき発生する
-        - 一度だけ発生した
-    validations:
-      required: true
+      required: false
 
   - type: dropdown
     id: source
     attributes:
-      label: 発見元
+      label: 起票者
       options:
-        - お客様からの報告
-        - 社内で発見
+        - 顧客MTG
+        - 顧客指摘
+        - 社内MTG
+        - 社内指摘
+        - その他
     validations:
       required: true
 
   - type: input
     id: version
     attributes:
-      label: バージョン
-      description: 不具合が発生したバージョンやリリース番号（分かる範囲で）
+      label: 発生バージョン
       placeholder: 例）v1.2.0
-    validations:
-      required: false
-
-  - type: textarea
-    id: environment
-    attributes:
-      label: 環境
-      description: OS、ブラウザ、端末など、分かる範囲で書いてください。
-      placeholder: |
-        - OS: Windows 11
-        - ブラウザ: Chrome 131
-        - 環境: 本番 / ステージング
-    validations:
-      required: false
-
-  - type: textarea
-    id: logs
-    attributes:
-      label: ログ・エラーメッセージ
-      description: 関連するログがあれば貼り付けてください（自動でコードブロックになります）。
-      render: shell
-    validations:
-      required: false
-
-  - type: textarea
-    id: notes
-    attributes:
-      label: 補足
-      description: 関連するIssueや、お客様名・問い合わせ番号など、その他の情報があれば書いてください。
     validations:
       required: false
