@@ -2,20 +2,6 @@ name: 課題管理
 description: プロジェクト内の課題の管理
 type: task
 body:
-  - type: textarea
-    id: issues
-    attributes:
-      label: 課題内容
-    validations:
-      required: true
-      
-  - type: textarea
-    id: actions
-    attributes:
-      label: 対応内容
-    validations:
-      required: false
-
   - type: dropdown
     id: source
     attributes:
@@ -34,5 +20,19 @@ body:
     attributes:
       label: 発生バージョン
       placeholder: 例）v1.2.0
+    validations:
+      required: false
+
+  - type: textarea
+    id: issues
+    attributes:
+      label: 課題内容
+    validations:
+      required: true
+      
+  - type: textarea
+    id: actions
+    attributes:
+      label: 対応内容
     validations:
       required: false
